@@ -1,0 +1,145 @@
+def analizar_calificaciones(): 
+
+    while True: 
+
+        try: 
+
+            num_estudiantes = int(input("Ingrese el número de estudiantes en el grupo: ")) 
+
+            num_materias = int(input("Ingrese el número de materias: ")) 
+
+            if num_estudiantes > 0 and num_materias > 0: 
+
+                break 
+
+            else: 
+
+                print("Ambos números deben ser mayores que cero.") 
+
+        except ValueError: 
+
+            print("Entrada inválida. Por favor, ingrese un número entero.") 
+
+    calificaciones = [] 
+
+     
+
+    print("\n--- Captura de Calificaciones (0 a 100) ---") 
+
+     
+
+    for i in range(num_estudiantes): 
+
+        calif_estudiante = [] 
+
+        nombre_estudiante = f"Estudiante {i + 1}" 
+
+        print(f"\nCapturando calificaciones para {nombre_estudiante}:") 
+
+         
+
+        for j in range(num_materias): 
+
+            while True: 
+
+                try: 
+
+                    calificacion = float(input(f"  Calificación de Materia {j + 1}: ")) 
+
+                    if 0 <= calificacion <= 100: 
+
+                        calif_estudiante.append(calificacion) 
+
+                        break 
+
+                    else: 
+
+                        print("    La calificación debe estar entre 0 y 100.") 
+
+                except ValueError: 
+
+                    print("    Entrada inválida. Por favor, ingrese un número.") 
+
+         
+
+        calificaciones.append(calif_estudiante) 
+
+ 
+
+    promedios_estudiantes = [] 
+
+    for estudiante_califs in calificaciones: 
+
+        promedio = sum(estudiante_califs) / num_materias 
+
+        promedios_estudiantes.append(promedio) 
+
+ 
+
+    promedios_materias = [] 
+
+    for j in range(num_materias): 
+
+        suma_materia = 0 
+
+        for i in range(num_estudiantes): 
+
+            suma_materia += calificaciones[i][j]      
+
+        promedio = suma_materia / num_estudiantes 
+
+        promedios_materias.append(promedio) 
+
+ 
+
+    calificaciones_planas = [calif for fila in calificaciones for calif in fila] 
+
+     
+
+    calificacion_mas_alta = max(calificaciones_planas) 
+
+    calificacion_mas_baja = min(calificaciones_planas)     
+
+    print("\n" + "="*50) 
+
+    print("RESULTADOS DEL ANÁLISIS DE GRUPO") 
+
+    print("="*50) 
+
+    print("\n###Promedio de Cada Estudiante") 
+
+    print("-" * 35) 
+
+    for i, promedio in enumerate(promedios_estudiantes): 
+
+        nombre = f"Estudiante {i + 1}" 
+
+        print(f"| {nombre:15} | Promedio: {promedio:.2f}") 
+
+    print("-" * 35) 
+
+    print("\n###Promedio de Cada Materia") 
+
+    print("-" * 35) 
+
+    for j, promedio in enumerate(promedios_materias): 
+
+        nombre = f"Materia {j + 1}" 
+
+        print(f"| {nombre:15} | Promedio: {promedio:.2f}") 
+
+    print("-" * 35) 
+
+    print("\n###Calificaciones Globales") 
+
+    print(f"| Calificación más alta: {calificacion_mas_alta:.2f}") 
+
+    print(f"| Calificación más baja:  {calificacion_mas_baja:.2f}") 
+
+    print("="*50) 
+
+ 
+
+if __name__ == "__main__": 
+
+    analizar_calificaciones() 
